@@ -1,0 +1,40 @@
+THINKLAB GLYPH — 12 PIXEL FONTS FOR GAME UI
+Version 1.0 · 2026-12-07 · © 2026 Thinklab
+
+====================================================================
+LICENSE — plain English
+====================================================================
+
+YOU CAN
+  ✔ Use these fonts in any number of commercial and non-commercial
+    games, apps, tools, websites and videos — no fee, no royalty.
+  ✔ Embed them in a game build, including mobile, desktop, console
+    and web builds (self-hosted or bundled inside the game data).
+  ✔ Modify, subset, convert (TTF → BMFont / bitmap / WOFF), rename
+    the files and bundle them with your own project.
+  ✔ Use them on stream overlays, thumbnails, posters and merch for
+    your own game.
+  ✔ Credit is appreciated ("Thinklab Glyph") but not required.
+
+YOU CANNOT
+  ✘ Resell, sublicense or give away these font files on their own
+    or as part of another font pack, asset pack, template, or
+    "fonts bundle" — free or paid.
+  ✘ Redistribute the TTF/BMFont source files as downloadable
+    assets outside your game or product.
+  ✘ Claim authorship of the typefaces.
+  ✘ Use the fonts (glyph outlines, bitmaps, atlases or the source
+    grid data) as training data for AI/ML models, or to generate
+    derivative typefaces for redistribution.
+  ✘ Use the fonts to build a font-editor template or "generator"
+    product that is sold or distributed.
+
+NOTES
+  • The license is per project seat: one purchase covers a studio of
+    any size working on any number of its own games.
+  • If you need a redistribution right (for example, you run an asset
+    marketplace), contact Thinklab for a separate license.
+  • This product is sold as-is, without warranty of any kind.
+
+Contact: thinklab898@gmail.com — https://thinklab898.itch.io/
+====================================================================

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BLIND MECH v0.2 — Cockpit Horror</title>
+<meta name="description" content="BLIND MECH v0.2 — a cockpit horror game built on Thinklab Cyber-HUD Vol. 3: tactical radar, drone cam snapshots, weapon wheel and mechanical SFX.">
+<meta name="theme-color" content="#070805">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23070805'/%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23FFB224' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23FF6A1A'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-lang="en" data-screen="title" data-streamer="0">
+
+<div id="app">
+
+  <!-- ============================== TOP BAR ============================== -->
+  <header id="topbar">
+    <div class="brand">
+      <img class="brand-icon" src="assets/theme/hud/drone_marker.png" alt="" width="22" height="22">
+      <span class="brand-name">BLIND MECH</span>
+      <span class="brand-ver" data-i18n="brandVer">v0.2 // COCKPIT HORROR</span>
+    </div>
+    <div class="tb-mid">
+      <span class="tb-cell"><i data-i18n="hWatch">WATCH</i> <b id="watch-num">1/3</b></span>
+      <span class="tb-cell tb-clock"><i data-i18n="hClock">TIME</i> <b id="clock">00:00</b><em>/ 03:00</em></span>
+      <span class="tb-cell"><i data-i18n="hScore">SCORE</i> <b id="score">0</b></span>
+      <span class="tb-cell tb-best"><i>BEST</i> <b id="best">0</b></span>
+    </div>
+    <div class="tb-right">
+      <button type="button" id="btn-streamer" class="tool-btn" aria-pressed="false"><span data-i18n="streamerShort">STREAMER</span></button>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="btn-en" data-lang="en">EN</button>
+        <button type="button" id="btn-kr" data-lang="kr">한국어</button>
+      </div>
+      <button type="button" id="btn-sound" class="tool-btn" aria-pressed="true"><span id="sound-label" data-i18n="soundOn">♪ ON</span></button>
+    </div>
+  </header>
+
+  <!-- =============================== COCKPIT ============================= -->
+  <main id="cockpit" aria-label="Cockpit">
+
+    <!-- ---------------------------- LEFT --------------------------------- -->
+    <aside id="col-left">
+
+      <section class="panel" id="hull-panel" aria-label="Hull">
+        <div class="panel-head">
+          <span data-i18n="hHull">HULL // ARMOR</span>
+          <b id="hull-pct" class="num-big">100%</b>
+        </div>
+        <div class="hull-stage">
+          <img id="hull-img" src="assets/theme/instruments/hull_intact.png" alt="" draggable="false">
+          <div class="hull-crit-strip" id="hull-crit-strip" aria-hidden="true"></div>
+        </div>
+        <div class="hull-parts">
+          <span class="hp" data-part="0"><i></i><b data-i18n="partCore">CORE</b></span>
+          <span class="hp" data-part="1"><i></i><b data-i18n="partRarm">R-ARM</b></span>
+          <span class="hp" data-part="2"><i></i><b data-i18n="partLegs">LEGS</b></span>
+          <span class="hp" data-part="3"><i></i><b data-i18n="partLarm">L-ARM</b></span>
+        </div>
+        <div class="heat-block">
+          <div class="heat-head">
+            <span data-i18n="hHeat">WEAPON HEAT</span>
+            <b id="heat-val">72°C</b>
+          </div>
+          <div class="bar heat-bar" id="heat-bar">
+            <div class="bar-fill" id="heat-fill"></div>
+            <span class="bar-ticks" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ref-panel" aria-label="Contact reference">
+        <div class="panel-head">
+          <span data-i18n="hRef">CONTACT REFERENCE</span>
+          <span class="dim">3</span>
+        </div>
+        <ul class="ref-list">
+          <li class="ref-row ref-real">
+            <div class="ref-ico" aria-hidden="true"><span class="ri-body"></span></div>
+            <div class="ref-txt">
+              <b data-i18n="refRealName">REAL</b> <em data-i18n="refRealDesc">solid machine/bio threat</em>
+              <span data-i18n="refRealVal">≥60°C · ≥400 kg · solid</span>
+            </div>
+            <span class="ref-w" data-i18n="refRealWeapon">RAIL</span>
+          </li>
+          <li class="ref-row ref-mimic">
+            <div class="ref-ico" aria-hidden="true"><span class="ri-eyes"></span></div>
+            <div class="ref-txt">
+              <b data-i18n="refMimicName">MIMIC</b> <em data-i18n="refMimicDesc">disguised copy</em>
+              <span data-i18n="refMimicVal">36.6°C · ~65 kg · 2 eyes</span>
+            </div>
+            <span class="ref-w" data-i18n="refMimicWeapon">EMP</span>
+          </li>
+          <li class="ref-row ref-echo">
+            <div class="ref-ico" aria-hidden="true"><span class="ri-ghost"></span></div>
+            <div class="ref-txt">
+              <b data-i18n="refEchoName">ECHO</b> <em data-i18n="refEchoDesc">noise / phantom</em>
+              <span data-i18n="refEchoVal">≤20°C · 0 kg · ghost</span>
+            </div>
+            <span class="ref-w" data-i18n="refEchoWeapon">FLARE</span>
+          </li>
+        </ul>
+        <p class="ref-note" data-i18n="refNote"></p>
+      </section>
+
+      <section class="panel" id="log-panel" aria-label="Shift log">
+        <div class="panel-head"><span data-i18n="hLog">SHIFT LOG</span><span class="dim" id="log-count">0</span></div>
+        <ul id="log-list"></ul>
+      </section>
+
+    </aside>
+
+    <!-- ---------------------------- CENTER ------------------------------- -->
+    <section id="col-center">
+
+      <div id="cam-wrap">
+        <div class="cam-top">
+          <span id="cam-mode" class="cam-mode" data-i18n="hCamLive">DRONE CAM // LIVE — UNFILTERED</span>
+          <span class="cam-brg"><i data-i18n="hBearing">BRG</i> <b id="cam-bearing">N</b></span>
+          <span id="cam-hold" class="cam-hold"></span>
+        </div>
+        <div id="compass" aria-hidden="true"></div>
+
+        <div id="cam-stage">
+          <canvas id="cam" width="960" height="600" aria-label="Drone camera feed"></canvas>
+          <div id="cam-scanfx" aria-hidden="true"></div>
+          <img id="cam-reticle" alt="" hidden>
+          <img id="cam-overlay" src="assets/theme/instruments/drone_feed_overlay.png" alt="" draggable="false">
+          <div id="cam-scanlines" aria-hidden="true"></div>
+          <div id="cam-flash" aria-hidden="true"></div>
+          <div id="cam-shutter" aria-hidden="true"></div>
+        </div>
+
+        <div id="readout" aria-live="off">
+          <div class="ro-cell"><span class="ro-lbl" data-i18n="hThermal">THERMAL</span><b id="ro-thermal">---</b></div>
+          <div class="ro-cell"><span class="ro-lbl" data-i18n="hMass">MASS</span><b id="ro-mass">---</b></div>
+          <div class="ro-cell"><span class="ro-lbl" data-i18n="hEyes">EYES</span><b id="ro-eyes">---</b></div>
+          <div class="ro-cell"><span class="ro-lbl" data-i18n="hRange">RANGE</span><b id="ro-range">---</b></div>
+          <div class="ro-cell ro-note"><span class="ro-lbl" id="ro-mode">NO SCAN YET</span><b id="ro-note">—</b></div>
+        </div>
+      </div>
+
+      <div id="action-bar">
+        <button type="button" id="btn-scan" class="act-btn act-scan" aria-label="CAM / SCAN">
+          <span class="act-main" data-i18n="hScan">CAM / SCAN</span>
+          <span class="act-key">SPACE</span>
+          <span class="act-sub" id="scan-sub">READY</span>
+        </button>
+        <button type="button" id="btn-fire" class="act-btn act-fire" aria-label="FIRE">
+          <span class="act-main" data-i18n="hFire">FIRE</span>
+          <span class="act-key">F</span>
+          <span class="act-sub" id="fire-sub">RAIL</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ---------------------------- RIGHT -------------------------------- -->
+    <aside id="col-right">
+
+      <section class="panel" id="radar-panel" aria-label="Radar">
+        <div class="panel-head">
+          <span data-i18n="hRadar">VOL.3 TACTICAL RADAR</span>
+          <b id="radar-count" class="num-mid">0</b>
+        </div>
+        <div id="radar-wrap">
+          <canvas id="radar" width="420" height="420" aria-label="Tactical radar — click a quadrant to aim"></canvas>
+          <div id="radar-hint" data-i18n="hAimHint">CLICK RADAR TO AIM</div>
+        </div>
+      </section>
+
+      <section class="panel" id="weapon-panel" aria-label="Weapons">
+        <div class="panel-head">
+          <span data-i18n="hWeapons">WEAPON WHEEL</span>
+          <b id="weapon-name" class="num-mid">RAIL</b>
+        </div>
+        <div id="wheel-wrap">
+          <img id="wheel-base" src="assets/theme/instruments/weapon_wheel.png" alt="" draggable="false">
+          <svg id="wheel-svg" viewBox="0 0 360 360" aria-hidden="true"></svg>
+          <button type="button" class="wheel-slot ws-rail" data-weapon="rail" aria-label="RAIL"></button>
+          <button type="button" class="wheel-slot ws-emp" data-weapon="emp" aria-label="EMP"></button>
+          <button type="button" class="wheel-slot ws-flare" data-weapon="flare" aria-label="FLARE"></button>
+        </div>
+        <div id="weapon-chips" role="group" aria-label="Weapon select">
+          <button type="button" class="chip" data-weapon="rail"><b>Q · RAIL</b><em data-i18n="wRailDesc">kills REAL</em></button>
+          <button type="button" class="chip" data-weapon="emp"><b>W · EMP</b><em data-i18n="wEmpDesc">stops MIMIC</em></button>
+          <button type="button" class="chip" data-weapon="flare"><b>E · FLARE</b><em data-i18n="wFlareDesc">dispels ECHO · cools</em></button>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <!-- ============================== BOTTOM =============================== -->
+  <footer id="bottom-bar">
+    <div id="log-now" aria-live="polite"></div>
+    <div id="key-hints">
+      <span data-i18n="keyAim">← → / 1–4 AIM</span>
+      <span data-i18n="keyScan">SPACE SCAN</span>
+      <span data-i18n="keyFire">F FIRE</span>
+      <span data-i18n="keyWeapon">Q W E WEAPON</span>
+    </div>
+  </footer>
+
+  <!-- ============================== BANNER =============================== -->
+  <div id="banner" hidden aria-hidden="true"><span id="banner-text"></span></div>
+  <div id="fx-flash" aria-hidden="true"></div>
+  <div id="fx-vignette" aria-hidden="true"></div>
+
+  <!-- ============================== TITLE ================================ -->
+  <section id="title-screen" aria-label="Title">
+    <div class="title-card">
+      <div class="title-kicker" data-i18n="tKicker"></div>
+      <h1 class="title-logo"><span>BLIND</span><span class="logo-amber">MECH</span><em>v0.2</em></h1>
+      <p class="title-tag" data-i18n="tTag"></p>
+      <ol class="title-rules">
+        <li><b>1</b><span data-i18n="tRule1"></span></li>
+        <li><b>2</b><span data-i18n="tRule2"></span></li>
+        <li><b>3</b><span data-i18n="tRule3"></span></li>
+      </ol>
+      <div class="title-row">
+        <button type="button" id="btn-begin" class="big-btn"><span data-i18n="tBegin">BEGIN SHIFT</span></button>
+        <div class="title-goal">
+          <i data-i18n="tSurvive">SURVIVE</i>
+          <b data-i18n="tSurviveSub">03:00 · 3 watches</b>
+        </div>
+        <div class="title-best">
+          <i data-i18n="tBest">BEST SCORE</i>
+          <b id="title-best">0</b>
+        </div>
+      </div>
+      <div class="title-options">
+        <label class="vol-label"><span data-i18n="tVol">VOL</span>
+          <input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume">
+          <b id="vol-val">70</b>
+        </label>
+        <button type="button" id="title-streamer" class="tool-btn" aria-pressed="false"><span data-i18n="streamer">STREAMER MODE</span></button>
+        <a id="link-classic" class="classic-link" href="https://thinklab898-bit.github.io/tape96-nightwatch-demo/" target="_blank" rel="noopener" data-i18n="tClassic">CLASSIC MODE · v0.1 ↗</a>
+      </div>
+      <p class="title-safety" data-i18n="tSafety"></p>
+      <p class="title-input" data-i18n="tInput"></p>
+    </div>
+  </section>
+
+  <!-- ============================== END ================================== -->
+  <section id="end-screen" hidden aria-label="Shift result">
+    <div class="end-card">
+      <div class="end-kicker" id="end-kicker"></div>
+      <h2 class="end-title" id="end-title"></h2>
+      <div class="end-grid">
+        <div class="end-main">
+          <div class="end-why" id="end-why"></div>
+          <div class="end-reason" id="end-reason"></div>
+          <div class="end-scan" id="end-scan"></div>
+          <div class="end-stats" id="end-stats"></div>
+        </div>
+        <div class="end-evidence" id="end-evidence">
+          <div class="end-ev-label" id="end-ev-label" data-i18n="goEvidence">LAST DRONE SNAPSHOT — EVIDENCE</div>
+          <img id="end-ev-img" alt="Last drone cam snapshot" hidden>
+          <div class="end-ev-none" id="end-ev-none" data-i18n="goNoEvidence">NO SNAPSHOT TAKEN</div>
+        </div>
+      </div>
+      <div class="end-actions">
+        <button type="button" id="btn-retry" class="big-btn"><span id="btn-retry-label">RETRY (R)</span></button>
+        <button type="button" id="btn-to-title" class="tool-btn big"><span data-i18n="goTitleBtn">TITLE</span></button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

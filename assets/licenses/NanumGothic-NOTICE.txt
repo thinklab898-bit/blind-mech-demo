@@ -1,0 +1,6 @@
+NanumGothic / NanumGothic Bold (subset: only the glyphs used by this game's Korean UI)
+  Copyright (c) 2011 NHN Corporation. Font designed by Sandoll Communications Inc.
+  Licensed under the SIL Open Font License, Version 1.1 — see OFL-1.1.txt
+  Subset built with fontTools (nanumgothic-regular-subset.ttf, nanumgothic-bold-subset.ttf)
+  from the Naver Nanum font family files NanumGothic-Regular.ttf / NanumGothic-Bold.ttf.
+  No Reserved Font Name is declared in the original font's copyright notice.

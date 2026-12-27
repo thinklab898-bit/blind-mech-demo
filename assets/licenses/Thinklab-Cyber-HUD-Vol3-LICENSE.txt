@@ -1,0 +1,30 @@
+THINKLAB ASSET LICENSE — CYBER-HUD VOL. 3: MECH & TACTICAL RECON
+=================================================================
+
+Copyright (c) 2026 Thinklab. All rights reserved.
+
+YOU MAY
+  - Use these files in unlimited personal and commercial projects, including
+    paid games, apps, prototypes, client work, stream overlays and videos.
+  - Modify, recolour, crop, resynthesise and combine them with other assets.
+  - Ship the resulting project on any store or platform.
+  - Use the sound effects in games, apps, trailers, streams and videos.
+  - Use the Godot theme files and demo scene in your own Godot 4 projects.
+
+YOU MAY NOT
+  - Resell, sublicense, share or redistribute the files as an asset pack,
+    template, sound library or source of another asset pack, modified or not.
+  - Include the files in a product whose main value is the files themselves.
+  - Claim authorship of the original artwork or audio.
+  - Use the files to train generative models.
+
+NO WARRANTY
+  The files are provided "as is", without warranty of any kind. In no event
+  shall the author be liable for any claim, damage or other liability arising
+  from the use of the files.
+
+Attribution is optional (credit is welcome, never required): "UI & SFX: Thinklab".
+
+One purchase covers one person, or one studio of up to 5 people working on the
+same project. Questions about a use case that is not covered here: ask before
+you ship.
